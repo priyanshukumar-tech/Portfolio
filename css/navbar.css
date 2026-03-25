@@ -1,0 +1,134 @@
+
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  transition:
+    background 0.4s,
+    box-shadow 0.4s;
+}
+.navbar.scrolled {
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 1px 0 var(--border),
+    var(--shadow-s);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  width: 90%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.logo-bracket {
+  opacity: 0.8;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 4px;
+}
+.nav-link {
+  padding: 6px 13px;
+  border-radius: var(--radius-xl);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: var(--tr);
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--p);
+  background: rgba(124, 111, 247, 0.1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--tr);
+  position: relative;
+}
+.theme-toggle:hover {
+  border-color: var(--p);
+  color: var(--p);
+}
+
+#icon-light,
+#icon-dark {
+  position: absolute;
+  transition: var(--tr);
+}
+
+[data-theme="dark"] #icon-light {
+  opacity: 1;
+  transform: scale(1);
+}
+[data-theme="dark"] #icon-dark {
+  opacity: 0;
+  transform: scale(0);
+}
+[data-theme="light"] #icon-light {
+  opacity: 0;
+  transform: scale(0);
+}
+[data-theme="light"] #icon-dark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  padding: 6px;
+  border-radius: 6px;
+}
+.bar {
+  width: 23px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: var(--tr);
+}
+.nav-toggle.open .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle.open .bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.open .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}

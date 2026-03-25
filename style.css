@@ -1,0 +1,15 @@
+@import url("css/variables.css");
+@import url("css/reset.css");
+@import url("css/utilities.css");
+
+@import url("css/navbar.css");
+@import url("css/hero.css");
+@import url("css/about.css");
+@import url("css/skills.css");
+@import url("css/projects.css");
+@import url("css/education.css");
+@import url("css/credentials.css");
+@import url("css/contact.css");
+@import url("css/footer.css");
+
+@import url("css/responsive.css");
